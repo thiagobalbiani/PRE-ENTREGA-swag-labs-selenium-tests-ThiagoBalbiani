@@ -1,0 +1,69 @@
+# 🧪 Automatización de Pruebas: Swag Labs con Selenium y Pytest
+
+Este proyecto implementa un framework básico de automatización de pruebas para la plataforma de comercio electrónico de demostración **Swag Labs** (`https://www.saucedemo.com/`) utilizando **Selenium WebDriver** y el framework de pruebas **Pytest**.
+
+## 🚀 Estructura del Proyecto
+
+El proyecto está organizado de la siguiente manera, facilitando la escalabilidad y la gestión de la configuración:
+
+| Archivo/Directorio | Descripción | Categoría |
+| :--- | :--- | :--- |
+| **`run_tests.py`** | Script principal para ejecutar las pruebas y generar el reporte HTML. | **Ejecución** |
+| **`conftest.py`** | Contiene **fixtures** de Pytest para la configuración y el desmontaje del WebDriver, y para el login automático. | **Configuración** |
+| **`utils.py`** | Módulo con funciones de utilidad reutilizables, como la rutina de inicio de sesión. | **Utilidades** |
+| **`tests/`** | Directorio que contiene todos los scripts de prueba (`test_*.py`). | **Pruebas** |
+| `tests/test_login.py` | Pruebas funcionales relacionadas con el inicio de sesión. | Pruebas |
+| `tests/test_inventory.py` | Pruebas de la página de inventario (productos). | Pruebas |
+| **`report.html`** | Archivo de reporte generado por el plugin `pytest-html`. | **Reportes** |
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## 🛠️ Archivos Clave y Funcionalidad
+
+### 1. `run_tests.py`
+
+Este script centraliza la ejecución de las pruebas.
+
+* **Propósito:** Define qué archivos de prueba ejecutar y qué argumentos de Pytest usar.
+* **Comandos Incluidos:**
+    * Ejecuta `tests/test_login.py` y `tests/test_inventory.py`.
+    * Añade el argumento `--html=report.html` para generar el informe de resultados en HTML.
+    * Usa el flag `-v` para una salida detallada (`verbose`).
+
+### 2. `conftest.py` (Configuración del Framework)
+
+Define las **fixtures** que inyectan dependencias y manejan el estado del navegador.
+
+| Fixture | Propósito | Retorno |
+| :--- | :--- | :--- |
+| `driver_setup` | Inicializa el **Chrome WebDriver** (Setup) y lo cierra al finalizar la prueba (Teardown). | Instancia de `WebDriver` |
+| `driver_logged_in` | Llama a `driver_setup` y luego utiliza `perform_login` para iniciar sesión automáticamente. | Instancia de `WebDriver` autenticada |
+
+---------------------------------------------------------------------------------------------------------------------------
+
+### 3. `utils.py` (Funciones Reutilizables)
+
+Contiene la lógica de automatización común que se puede llamar desde cualquier script de prueba.
+
+* **Función:** `perform_login(web_driver)`
+* **Acción:** Navega a la URL de Swag Labs e ingresa las credenciales de `standard_user / secret_sauce` para iniciar sesión.
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## ⚙️ Cómo Ejecutar las Pruebas
+
+1.  **Asegúrate de tener Python y Chrome/Chromium instalado.**
+2.  **Instala las dependencias necesarias:**
+    ```bash
+    pip install pytest selenium pytest-html
+    ```
+3.  **Ejecuta el script principal:**
+    ```bash
+    python run_tests.py
+    ```
+
+---------------------------------------------------------------------------------------------------------------------------
+
+### 📈 Visualización de Resultados
+
+Una vez finalizada la ejecución, se generará el archivo **`report.html`** en el directorio raíz. Ábrelo en tu navegador web para ver un resumen visual detallado de los resultados (pruebas pasadas, fallidas, duración, etc.).
